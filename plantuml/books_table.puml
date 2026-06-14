@@ -1,0 +1,17 @@
+@startuml
+title "Books Table"
+
+class books {
+  + INT id (PK, AUTO_INCREMENT)
+  + VARCHAR(100) title (NOT NULL)
+  + VARCHAR(50) author
+  + DOUBLE price
+  + VARCHAR(50) category
+  + VARCHAR(500) description
+}
+
+note top of books
+  Table: books
+  Description: Book inventory information
+end note
+@enduml

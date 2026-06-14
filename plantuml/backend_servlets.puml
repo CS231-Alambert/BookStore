@@ -1,0 +1,18 @@
+@startuml
+title "Backend Controller Servlets"
+
+salt
+{
+{+ Backend Servlets (servlet/admin/)}
+| Servlet                 | URL Mapping            | Function        |
+| AdminIndexServlet       | /admin/index           | Dashboard stats |
+| AdminBookListServlet    | /admin/book/list       | Book list       |
+| AdminBookAddServlet     | /admin/book/add        | Add book        |
+| AdminBookEditServlet    | /admin/book/edit       | Edit book       |
+| AdminBookDeleteServlet  | /admin/book/delete     | Delete book     |
+| AdminCategoryServlet    | /admin/category/*      | Category mgmt   |
+| AdminOrderListServlet   | /admin/order/list      | Order list      |
+| AdminOrderStatusServlet | /admin/order/status    | Update status   |
+| AdminUserServlet        | /admin/user/*          | User mgmt       |
+}
+@enduml

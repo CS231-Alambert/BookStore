@@ -1,0 +1,35 @@
+@startuml
+title "User Ordering Flow"
+
+start
+:User browses books;
+:Adds to cart;
+:Views cart;
+:Proceeds to checkout;
+:Fills in shipping info;
+:Submits order;
+
+fork
+  :Generate order no.\n(ORD + timestamp + random);
+fork again
+  :Save order\n(orders table);
+fork again
+  :Save order items\n(order_items table);
+end fork
+
+:Clear shopping cart;
+:Redirect to\norder success page;
+:User views\n"My Orders";
+stop
+
+note right
+  Business Logic:
+  1. Cart data stored in Session (Map<BookID, Quantity>)
+  2. System calculates subtotals, shipping fee,
+     and order total automatically
+  3. Free shipping for orders over ¥99
+  4. Order write uses transaction (orders + order_items)
+  5. Status lifecycle: Unpaid(0) -> Paid(1)
+     -> Shipping(2) -> Completed(3)
+end note
+@enduml

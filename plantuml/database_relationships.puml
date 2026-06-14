@@ -1,0 +1,57 @@
+@startuml
+title "Database Relationship Diagram"
+
+class users {
+  + id (PK): INT
+  + username: VARCHAR(50)
+  + password: VARCHAR(100)
+  + role: VARCHAR(20)
+}
+
+class books {
+  + id (PK): INT
+  + title: VARCHAR(100)
+  + author: VARCHAR(50)
+  + price: DOUBLE
+  + category: VARCHAR(50)
+  + description: VARCHAR(500)
+}
+
+class category {
+  + id (PK): INT
+  + name: VARCHAR(50)
+  + sort_order: INT
+}
+
+class orders {
+  + id (PK): INT
+  + order_no: VARCHAR(50)
+  + user_id (FK): INT
+  + total_amount: DOUBLE
+  + status: INT
+  + create_time: TIMESTAMP
+  + address: VARCHAR(200)
+  + phone: VARCHAR(20)
+}
+
+class order_items {
+  + id (PK): INT
+  + order_id (FK): INT
+  + book_id (FK): INT
+  + quantity: INT
+  + price: DOUBLE
+}
+
+users ||--o{ orders : "1:N\norders.user_id\nreferences users.id"
+orders ||--o{ order_items : "1:N\norder_items.order_id\nreferences orders.id"
+books ||--o{ order_items : "1:N\norder_items.book_id\nreferences books.id"
+category ||--o{ books : "1:N (logical)\nbooks.category <->\ncategory.name"
+
+note right of category
+  Logical relationship:
+  books.category is linked
+  to category.name by
+  application logic, not
+  a formal FK constraint
+end note
+@enduml

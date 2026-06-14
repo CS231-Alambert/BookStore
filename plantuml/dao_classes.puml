@@ -1,0 +1,55 @@
+@startuml
+title "Data Access Layer (DAO) Classes"
+
+class UserDAO {
+  + register()
+  + login()
+  + findAllWithPage()
+  + getUserCount()
+  + existsByUsername()
+  + resetPassword()
+  + deleteById()
+}
+note right: Table: users
+
+class BookDAO {
+  + findAll()
+  + findById()
+  + findWithPage()
+  + findWithPageByCategory()
+  + advancedSearch()
+  + add()
+  + update()
+  + delete()
+  + getTotalCount()
+  + findAllCategories()
+}
+note right: Tables: books, category
+
+class CategoryDAO {
+  + findAll()
+  + findWithPage()
+  + findById()
+  + add()
+  + update()
+  + delete()
+  + getTotalCount()
+}
+note right: Table: category
+
+class OrderDAO {
+  + saveOrder()
+  + saveOrderItem()
+  + findAllWithPage()
+  + findByStatusWithPage()
+  + findByOrderNoWithPage()
+  + findByUserId()
+  + findById()
+  + findOrderDetailsByUserId()
+  + updateStatus()
+  + deleteOrder()
+  + getTotalCount()
+  + getTotalSales()
+}
+note right: Tables: orders, order_items
+@enduml

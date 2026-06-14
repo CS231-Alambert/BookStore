@@ -1,0 +1,14 @@
+@startuml
+title "Category Table"
+
+class category {
+  + INT id (PK, AUTO_INCREMENT)
+  + VARCHAR(50) name (UNIQUE, NOT NULL)
+  + INT sort_order (DEFAULT 0)
+}
+
+note top of category
+  Table: category
+  Description: Book categories
+end note
+@enduml

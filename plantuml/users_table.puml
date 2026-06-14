@@ -1,0 +1,15 @@
+@startuml
+title "Users Table"
+
+class users {
+  + INT id (PK, AUTO_INCREMENT)
+  + VARCHAR(50) username (UNIQUE, NOT NULL)
+  + VARCHAR(100) password (NOT NULL, BCrypt hash)
+  + VARCHAR(20) role (DEFAULT 'user')
+}
+
+note top of users
+  Table: users
+  Description: User account information
+end note
+@enduml

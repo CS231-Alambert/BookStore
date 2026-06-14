@@ -1,0 +1,13 @@
+@startuml
+title "Shopping Cart Operations"
+
+salt
+{
+{+ Cart Operations (Session Map)}
+| Operation | Parameters                | Logic                        |
+| Add       | action=add&id=X           | Get qty+1, store in Session  |
+| Remove    | action=remove&id=X        | Remove entry from Map        |
+| Update    | action=update&id=X&qty=Y | Update qty; ≤0 → remove      |
+| Clear     | action=clear              | Clear entire Map             |
+}
+@enduml

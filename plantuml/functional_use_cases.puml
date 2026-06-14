@@ -1,0 +1,26 @@
+@startuml
+title "Functional Use Cases"
+
+salt
+{
+{+ Functional Use Cases}
+| ID   | Module           | Description                         | Role    |
+| F1   | Registration     | Register with username/pwd          | Guest   |
+| F2   | Login            | Login with username/password        | All     |
+| F3   | Logout           | Logout, clear Session               | All     |
+| F4   | Homepage         | Carousel, nav, recommend, bestsellers| All     |
+| F5   | Category Browse  | Filter books by category            | All     |
+| F6   | Pagination       | Paginated book list                 | All     |
+| F7   | Search           | Search by title/author/category     | All     |
+| F8   | Add to Cart      | Add book to cart                    | All     |
+| F9   | Cart Mgmt        | View, modify, remove, clear         | All     |
+| F10  | Submit Order     | Fill info & submit                  | User    |
+| F11  | My Orders        | View order history                  | User    |
+| F12  | Export Orders    | Export to Excel                     | User    |
+| F13  | Dashboard        | System stats                        | Admin   |
+| F14  | Book Mgmt        | Add, edit, delete books             | Admin   |
+| F15  | Category Mgmt    | Add, edit, delete categories        | Admin   |
+| F16  | Order Mgmt       | View, filter, update, delete        | Admin   |
+| F17  | User Mgmt        | View, reset pwd, delete             | Admin   |
+}
+@enduml

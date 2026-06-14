@@ -1,0 +1,17 @@
+@startuml
+title "Frontend Controller Servlets"
+
+salt
+{
+{+ Frontend Servlets (servlet/front/)}
+| Servlet            | URL Mapping       | Function        |
+| LoginServlet       | /login            | Login           |
+| RegisterServlet    | /register         | Register        |
+| LogoutServlet      | /logout           | Logout          |
+| BookListServlet    | /books            | Book list       |
+| BookSearchServlet  | /api/book/search  | Advanced search |
+| CartServlet        | /cart             | Cart mgmt       |
+| CheckoutServlet    | /checkout         | Checkout        |
+| MyOrdersServlet    | /myorders         | Order list      |
+}
+@enduml

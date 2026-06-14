@@ -1,0 +1,33 @@
+@startuml
+title "Book Search and Purchase Flow"
+
+start
+:User enters bookstore;
+
+repeat
+  :Select category\nor enter search criteria;
+repeat while (Refine search?) is (Yes)
+->No;
+
+fork
+  :Filter by category\n(category param);
+fork again
+  :Advanced search via API\n(title/author/description);
+end fork
+
+:View paginated results\n(5 books per page);
+:Click "Add to Cart";
+:POST request to /cart;
+:Update Session cart\n(Map<Integer, Integer>);
+:Redirect to book page;
+stop
+
+note right
+  Search endpoints:
+  - GET /books?category=X&page=Y
+    (category browsing)
+  - GET /api/book/search?q=X
+    (advanced search, JSON API)
+  Cart: Session-based Map storage
+end note
+@enduml

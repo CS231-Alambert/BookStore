@@ -1,0 +1,22 @@
+@startuml
+title "Technology Stack Details"
+
+salt
+{
+{+ Technology Stack}
+| Layer                    | Technology/Framework                     | Purpose                                         |
+| Frontend Presentation    | HTML5 + CSS3 + JavaScript                | Page structure, styling, interaction logic      |
+| Frontend Templating      | JSP (Jakarta Server Pages)               | Dynamic page generation                         |
+| Frontend Standard Tags   | JSTL (Jakarta Standard Tag Library)      | Simplifying JSP page logic                      |
+| Expression Language      | EL (Expression Language)                 | Data access and display                         |
+| Controller Layer         | Jakarta Servlet 6.0                      | Request handling and response                   |
+| Data Model Layer         | JavaBean (POJO)                          | Data encapsulation and transfer                 |
+| Data Access Layer        | JDBC + DAO Pattern                       | Database operations                             |
+| Database                 | H2 Database (MySQL Compatibility Mode)   | Data storage                                    |
+| Password Encryption      | jBCrypt 0.4                              | Secure password hashing                         |
+| JSON Processing          | Gson 2.10.1                              | JSON serialization/deserialization              |
+| Excel Export             | Apache POI 5.2.3                         | Order data export                               |
+| XSS Protection           | Apache Commons Text 1.10.0               | Cross-site scripting attack prevention          |
+| CSS Framework            | Custom Styles (CSS Custom Properties)    | Unified style management                        |
+}
+@enduml

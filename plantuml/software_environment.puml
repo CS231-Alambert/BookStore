@@ -1,0 +1,16 @@
+@startuml
+title "Software Environment"
+
+salt
+{
+{+ Software Environment}
+| Category | Technology          | Version       |
+| OS       | Windows 11          | 10.0.26200    |
+| JDK      | Java 8              | 1.8           |
+| IDE      | IntelliJ IDEA       | Latest        |
+| Server   | Tomcat (Smart Plugin)| 10.x          |
+| Build    | Maven               | 3.x           |
+| Database | H2 (Embedded)       | 2.2.224       |
+| Project  | WAR                 | Jakarta EE 6.0|
+}
+@enduml

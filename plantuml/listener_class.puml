@@ -1,0 +1,12 @@
+@startuml
+title "Listener Class"
+
+class AppContextListener {
+  + contextInitialized()
+}
+note right: Calls DBUtil.init() on\napp startup for table\ncreation & seed data
+
+note top of AppContextListener
+  Listener - Application Lifecycle Management
+end note
+@enduml

@@ -1,0 +1,86 @@
+@startuml
+title "E-R Diagram (Entity-Relationship)"
+
+entity User {
+  * user_id: INT (PK)
+  --
+  * username: VARCHAR(50)
+  * password: VARCHAR(100)
+  role: VARCHAR(20)
+}
+
+entity Book {
+  * book_id: INT (PK)
+  --
+  * title: VARCHAR(100)
+  author: VARCHAR(50)
+  price: DOUBLE
+  category: VARCHAR(50)
+  description: VARCHAR(500)
+}
+
+entity Category {
+  * category_id: INT (PK)
+  --
+  * name: VARCHAR(50)
+  sort_order: INT
+}
+
+entity Order {
+  * order_id: INT (PK)
+  --
+  * order_no: VARCHAR(50)
+  * user_id: INT (FK)
+  * total_amount: DOUBLE
+  status: INT
+  create_time: TIMESTAMP
+  address: VARCHAR(200)
+  phone: VARCHAR(20)
+}
+
+entity OrderItem {
+  * item_id: INT (PK)
+  --
+  * order_id: INT (FK)
+  * book_id: INT (FK)
+  * quantity: INT
+  * price: DOUBLE
+}
+
+User ||--o{ Order : "1:N"
+Order ||--o{ OrderItem : "1:N"
+Book ||--o{ OrderItem : "1:N"
+Category ||--o{ Book : "1:N"
+
+note top of User
+  Attributes: user_id, username,
+  password (BCrypt), role
+end note
+
+note top of Book
+  Attributes: book_id, title,
+  author, price, category,
+  description
+end note
+
+note top of Category
+  Attributes: category_id,
+  name, sort_order
+end note
+
+note top of Order
+  Attributes: order_id, order_no,
+  user_id, total_amount, status (0-3),
+  create_time, address, phone
+end note
+
+note top of OrderItem
+  Attributes: item_id, order_id,
+  book_id, quantity, price
+end note
+
+note right of Category
+  Logical association via
+  books.category <-> category.name
+end note
+@enduml

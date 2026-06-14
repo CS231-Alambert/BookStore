@@ -1,0 +1,71 @@
+@startuml
+title "System Architecture — MVC Three-Tier Architecture"
+
+skinparam rectangle {
+  BackgroundColor #f0f0f0
+  BorderColor #333333
+}
+
+rectangle "Presentation Layer (View)" as View #ADD8E6 {
+  rectangle "index.jsp" as idx
+  rectangle "books.jsp" as bk
+  rectangle "cart.jsp" as cart
+  rectangle "checkout.jsp" as chk
+  rectangle "login.jsp / register.jsp" as login
+  rectangle "orders.jsp / order_success.jsp" as orders
+  rectangle "admin/*.jsp" as admin
+}
+note bottom of View
+  JSP + HTML + CSS + JavaScript + EL + JSTL
+  User interface display & interaction
+end note
+
+rectangle "Controller Layer (Controller)" as Ctrl #90EE90 {
+  rectangle "front/ (Frontend Servlets)" as front
+  rectangle "admin/ (Backend Servlets)" as back
+}
+note bottom of Ctrl
+  Jakarta Servlet
+  Receives HTTP requests, invokes business logic,
+  forwards/redirects to views
+end note
+
+rectangle "Model Layer (Model)" as Model #FFD700 {
+  rectangle "Entity Layer (JavaBean)" as entity {
+    rectangle "User" as u
+    rectangle "Book" as b
+    rectangle "Category" as c
+    rectangle "Order" as o
+    rectangle "OrderItem" as oi
+  }
+  rectangle "Data Access Layer (DAO)" as dao {
+    rectangle "UserDAO" as uda
+    rectangle "BookDAO" as bda
+    rectangle "CategoryDAO" as cda
+    rectangle "OrderDAO" as oda
+  }
+}
+note bottom of Model
+  Entity: Data encapsulation (JavaBean)
+  DAO: JDBC database operations (CRUD)
+end note
+
+rectangle "Database Layer" as DB #FFB6C1 {
+  rectangle "H2 Database (Embedded)" as h2
+  rectangle "Tables: users, books," as tbl1
+  rectangle "category, orders, order_items" as tbl2
+}
+note bottom of DB
+  H2 embedded database
+  MySQL compatibility mode
+  File: WEB-INF/db/bookstore
+end note
+
+View -down-> Ctrl : HTTP Request
+Ctrl -down-> Model : Business Logic
+Model -down-> DB : JDBC / SQL
+DB -up-> Model : Result Set
+Model -up-> Ctrl : Data
+Ctrl -up-> View : Forward/Redirect
+
+@enduml

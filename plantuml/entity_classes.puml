@@ -1,0 +1,68 @@
+@startuml
+title "Entity Layer Classes"
+
+class User {
+  + id: int
+  + username: String
+  + password: String
+  + role: String
+}
+
+class Book {
+  + id: int
+  + title: String
+  + author: String
+  + price: double
+  + category: String
+  + description: String
+}
+
+class Category {
+  + id: int
+  + name: String
+  + sortOrder: int
+}
+
+class Order {
+  + id: int
+  + orderNo: String
+  + userId: int
+  + totalAmount: double
+  + status: int
+  + createTime: Timestamp
+  + address: String
+  + phone: String
+}
+
+class OrderItem {
+  + id: int
+  + orderId: int
+  + bookId: int
+  + quantity: int
+  + price: double
+}
+
+class OrderDetail {
+  + order: Order
+  + items: List<OrderItem>
+}
+
+note top of User
+  Entity - Users
+end note
+note top of Book
+  Entity - Books
+end note
+note top of Category
+  Entity - Categories
+end note
+note top of Order
+  Entity - Orders
+end note
+note top of OrderItem
+  Entity - Order Items
+end note
+note top of OrderDetail
+  VO - Order + Items
+end note
+@enduml

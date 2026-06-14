@@ -1,0 +1,13 @@
+@startuml
+title "Filter Classes"
+
+class AdminFilter {
+  + doFilter()
+}
+note right: Intercepts /admin/*\nchecks Session role == "admin"
+
+class CsrfFilter {
+  + doFilter()
+}
+note right: Intercepts POST/PUT/DELETE\nvalidates CSRF Token
+@enduml

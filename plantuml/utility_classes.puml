@@ -1,0 +1,19 @@
+@startuml
+title "Utility Classes"
+
+class DBUtil {
+  + init()
+  + getConnection()
+  + createTables()
+}
+note right: Database connection\nmanagement, auto table\ncreation, seed data
+
+class PageUtil {
+  + getTotalPages()
+  + hasPrev()
+  + hasNext()
+  + getPrevPage()
+  + getNextPage()
+}
+note right: Pagination data\nencapsulation
+@enduml

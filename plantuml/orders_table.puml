@@ -1,0 +1,19 @@
+@startuml
+title "Orders Table"
+
+class orders {
+  + INT id (PK, AUTO_INCREMENT)
+  + VARCHAR(50) order_no (UNIQUE, NOT NULL)
+  + INT user_id (NOT NULL, FK -> users.id)
+  + DOUBLE total_amount (NOT NULL)
+  + INT status (DEFAULT 0: 0=Unpaid,1=Paid,2=Shipping,3=Completed)
+  + TIMESTAMP create_time (DEFAULT CURRENT_TIMESTAMP)
+  + VARCHAR(200) address
+  + VARCHAR(20) phone
+}
+
+note top of orders
+  Table: orders
+  Description: Order master information
+end note
+@enduml

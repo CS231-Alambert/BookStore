@@ -1,0 +1,16 @@
+@startuml
+title "Order Items Table"
+
+class order_items {
+  + INT id (PK, AUTO_INCREMENT)
+  + INT order_id (NOT NULL, FK -> orders.id)
+  + INT book_id (NOT NULL, FK -> books.id)
+  + INT quantity (NOT NULL)
+  + DOUBLE price (NOT NULL)
+}
+
+note top of order_items
+  Table: order_items
+  Description: Order item details
+end note
+@enduml

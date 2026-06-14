@@ -1,0 +1,12 @@
+@startuml
+title "Hardware Environment"
+
+salt
+{
+{+ Hardware Environment}
+| Item      | Configuration |
+| Processor | Intel Core i7 |
+| Memory    | 16 GB         |
+| Storage   | 512 GB SSD    |
+}
+@enduml
